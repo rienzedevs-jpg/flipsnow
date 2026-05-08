@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Add a Card</h2>
+
+<form method="POST" class="create-form">
+    <div class="field">
+        <label for="question">Question</label>
+        <textarea
+            id="question"
+            name="question"
+            rows="4"
+            placeholder="e.g. What is a Configuration Item?"
+            required
+        ></textarea>
+    </div>
+
+    <div class="field">
+        <label for="answer">Answer</label>
+        <textarea
+            id="answer"
+            name="answer"
+            rows="4"
+            placeholder="e.g. Any component that needs to be managed to deliver an IT service."
+            required
+        ></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Card</button>
+</form>
+
+<style>
+    h2 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 24px;
+    }
+
+    .create-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .field label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #555;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+    }
+
+    .field textarea {
+        border: 1.5px solid #ddd;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 15px;
+        font-family: inherit;
+        resize: none;
+        background: #fff;
+        color: inherit;
+        line-height: 1.5;
+    }
+
+    .field textarea:focus {
+        outline: none;
+        border-color: #1a1a1a;
+    }
+</style>
+{% endblock %}

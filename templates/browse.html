@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>All Cards <span class="card-count">({{ cards | length }})</span></h2>
+
+{% if cards %}
+    <div class="card-list">
+        {% for card in cards %}
+        <div class="card-item">
+            <div class="row question-row">
+                <span class="label">Q</span>
+                <p>{{ card['question'] }}</p>
+            </div>
+            <div class="row answer-row">
+                <span class="label">A</span>
+                <p>{{ card['answer'] }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+{% else %}
+    <div class="empty-state">
+        <p>No cards yet.</p>
+        <a href="/create" class="btn btn-primary" style="margin-top: 24px;">Add your first card</a>
+    </div>
+{% endif %}
+
+<style>
+    h2 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .card-count {
+        color: #bbb;
+        font-weight: 400;
+    }
+
+    .card-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .card-item {
+        background: #fff;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Each row is a label + text side by side */
+    .row {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 16px;
+    }
+
+    .question-row {
+        border-bottom: 1px solid #f2f2f2;
+    }
+
+    .label {
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #ccc;
+        min-width: 14px;
+        padding-top: 2px;
+    }
+
+    .question-row p {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .answer-row p {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #666;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding-top: 80px;
+        color: #888;
+    }
+</style>
+{% endblock %}

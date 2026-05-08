@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipSNow</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f7f7f8;
+            color: #1a1a1a;
+            max-width: 480px;   /* keeps it phone-width even on desktop */
+            margin: 0 auto;
+            padding: 20px 16px;
+            min-height: 100vh;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e2e2;
+        }
+
+        .site-title {
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        nav {
+            display: flex;
+            gap: 16px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #1a1a1a;
+        }
+
+        /* Shared button styles used across all pages */
+        .btn {
+            display: inline-block;
+            padding: 13px 20px;
+            border-radius: 12px;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: #1a1a1a;
+            color: #fff;
+            width: 100%;
+        }
+
+        .btn-secondary {
+            background: #e8e8e8;
+            color: #1a1a1a;
+        }
+
+        .btn:active {
+            opacity: 0.75;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/" class="site-title">FlipSNow</a>
+        <nav>
+            <a href="/create">+ Add</a>
+            <a href="/review">Review</a>
+            <a href="/browse">Browse</a>
+        </nav>
+    </header>
+
+    {% block content %}{% endblock %}
+</body>
+</html>

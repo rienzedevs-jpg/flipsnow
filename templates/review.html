@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+{% if card is none %}
+
+    <!-- No cards in the database yet -->
+    <div class="empty-state">
+        <p>No cards yet.</p>
+        <a href="/create" class="btn btn-primary" style="margin-top: 24px;">Add your first card</a>
+    </div>
+
+{% else %}
+
+    <!-- Card counter e.g. "3 / 12" -->
+    <div class="counter">{{ current }} / {{ total }}</div>
+
+    <!--
+        The flashcard — tap anywhere on it to flip.
+        CSS handles the 3D rotation; JavaScript just toggles the 'flipped' class.
+    -->
+    <div class="card" id="flashcard" onclick="flipCard(this)">
+        <div class="card-inner">
+
+            <!-- Front face: question -->
+            <div class="card-front">
+                <span class="face-label">Question</span>
+                <p class="card-text">{{ card['question'] }}</p>
+                <span class="tap-hint">Tap to flip</span>
+            </div>
+
+            <!-- Back face: answer (starts hidden, rotated 180deg) -->
+            <div class="card-back">
+                <span class="face-label">Answer</span>
+                <p class="card-text">{{ card['answer'] }}</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Prev / Next navigation -->
+    <div class="nav-row">
+        {% if prev_id %}
+            <a href="/review?id={{ prev_id }}" class="btn btn-secondary nav-btn">← Prev</a>
+        {% else %}
+            <span class="btn btn-secondary nav-btn disabled">← Prev</span>
+        {% endif %}
+
+        {% if next_id %}
+            <a href="/review?id={{ next_id }}" class="btn btn-secondary nav-btn">Next →</a>
+        {% else %}
+            <span class="btn btn-secondary nav-btn disabled">Next →</span>
+        {% endif %}
+    </div>
+
+{% endif %}
+
+<style>
+    .empty-state {
+        text-align: center;
+        padding-top: 80px;
+        color: #888;
+    }
+
+    .counter {
+        text-align: center;
+        font-size: 13px;
+        color: #aaa;
+        font-weight: 500;
+        margin-bottom: 16px;
+        letter-spacing: 0.3px;
+    }
+
+    /* Outer container — sets up the 3D perspective space */
+    .card {
+        perspective: 1200px;
+        height: 300px;
+        cursor: pointer;
+        margin-bottom: 20px;
+        -webkit-tap-highlight-color: transparent; /* removes grey flash on mobile tap */
+    }
+
+    /* This element is the one that physically rotates */
+    .card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.45s ease;
+    }
+
+    /* When JavaScript adds .flipped to .card, rotate the inner element */
+    .card.flipped .card-inner {
+        transform: rotateY(180deg);
+    }
+
+    /* Both faces occupy the same space */
+    .card-front,
+    .card-back {
+        position: absolute;
+        inset: 0;
+        border-radius: 18px;
+        padding: 28px 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        /* Hide the face when it's rotated away from the viewer */
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+    }
+
+    .card-front {
+        background: #fff;
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Back starts pre-rotated 180deg so it's invisible until the card flips */
+    .card-back {
+        background: #1a1a1a;
+        color: #fff;
+        transform: rotateY(180deg);
+        box-shadow: 0 2px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .face-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #bbb;
+        margin-bottom: 14px;
+    }
+
+    .card-back .face-label {
+        color: #555;
+    }
+
+    .card-text {
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.55;
+    }
+
+    .tap-hint {
+        font-size: 12px;
+        color: #ccc;
+        margin-top: 20px;
+    }
+
+    /* Prev / Next row */
+    .nav-row {
+        display: flex;
+        gap: 12px;
+    }
+
+    .nav-btn {
+        flex: 1;
+        text-align: center;
+    }
+
+    .btn.disabled {
+        opacity: 0.3;
+        pointer-events: none;
+    }
+</style>
+
+<script>
+    // Toggle the 'flipped' class on the card to show or hide the answer
+    function flipCard(card) {
+        card.classList.toggle('flipped');
+    }
+</script>
+
+{% endblock %}

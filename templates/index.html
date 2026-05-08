@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="home">
+    <h1>Study ServiceNow</h1>
+    <p>Data Foundations flashcards</p>
+
+    <div class="actions">
+        <a href="/review" class="btn btn-primary">Start Review</a>
+        <a href="/create" class="btn btn-secondary full-width">+ Add a Card</a>
+        <a href="/browse" class="btn btn-secondary full-width">Browse All</a>
+    </div>
+</div>
+
+<style>
+    .home h1 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 6px;
+        letter-spacing: -0.5px;
+    }
+
+    .home p {
+        color: #888;
+        margin-bottom: 36px;
+        font-size: 15px;
+    }
+
+    .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .full-width {
+        width: 100%;
+    }
+</style>
+{% endblock %}
